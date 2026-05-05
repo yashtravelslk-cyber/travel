@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yash Travels | Luxury Sri Lanka Tours</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1548013146-72479768bada');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 { font-size: 55px; }
+
+.btn {
+    margin-top: 20px;
+    padding: 14px 30px;
+    border-radius: 30px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+}
+
+/* SECTION */
+.section {
+    padding: 90px 20px;
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+/* FORM */
+form {
+    display: grid;
+    gap: 15px;
+    max-width: 500px;
+    margin: auto;
+}
+
+input, textarea {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    background: #25D366;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* CONTACT INFO */
+.contact-info {
+    margin-top: 20px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* SOCIAL */
+.social a {
+    margin: 10px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    color: white;
+}
+
+.instagram { background: #E1306C; }
+.facebook { background: #1877F2; }
+
+/* FLOAT */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    padding: 15px;
+    border-radius: 50%;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <h1>Discover Sri Lanka with Yash Travels</h1>
+        <p>Luxury tours & unforgettable journeys</p>
+        <a href="https://wa.me/94753173491" class="btn">Chat on WhatsApp</a>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section">
+    <h2>Our Services</h2>
+    <div class="grid">
+        <div class="card">Luxury Tours</div>
+        <div class="card">Private Chauffeur</div>
+        <div class="card">Custom Itineraries</div>
+        <div class="card">Airport Transfers</div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section">
+    <h2>Contact Us</h2>
+
+    <form onsubmit="sendToWhatsApp(event)">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Inquiry</button>
+    </form>
+
+    <div class="contact-info">
+        ?? WhatsApp: +94 753173491 <br>
+        ?? Email: yashtravelslk@gmail.com
+    </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="section">
+    <h2>Follow Us</h2>
+    <div class="social">
+        <a href="https://www.instagram.com/yash.ceylontravels" class="instagram">Instagram</a>
+        <a href="https://www.facebook.com/share/1D2cg1ePqY/" class="facebook">Facebook</a>
+    </div>
+</section>
+
+<!-- FLOAT -->
+<a href="https://wa.me/94753173491" class="whatsapp">??</a>
+
+<script>
+function sendToWhatsApp(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+    let url = "https://wa.me/94753173491?text="
+    + "Name: " + name + "%0a"
+    + "Email: " + email + "%0a"
+    + "Message: " + message;
+
+    window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
